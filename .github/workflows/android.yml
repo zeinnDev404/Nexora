@@ -76,5 +76,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: zyven-studio-android-${{ inputs.abi }}
-          path: target/android/nexora-*-${{ inputs.abi }}.apk
+          path: target/android/zyven-studio-*-${{ inputs.abi }}.apk
           retention-days: 14
