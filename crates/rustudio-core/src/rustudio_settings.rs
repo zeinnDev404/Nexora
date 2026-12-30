@@ -1950,8 +1950,10 @@ pub fn android_prefers_desktop_ui(smallest_width_dp: f32) -> bool {
 }
 
 /// Default UI layout for this host device before any user override:
-/// - iPhones and Android phones (< 600dp smallest width): Mobile Touch (`true`)
-/// - iPads, Android tablets (>= 600dp smallest width), and desktops: Desktop Studio (`false`)
+/// - iPhones: Mobile Touch (`true`)
+/// - Android: Desktop Studio (`false`) so Zyven Studio keeps the PC ribbon and dock layout;
+///   users can still opt into Mobile Touch from the UI settings.
+/// - iPads and desktops: Desktop Studio (`false`)
 /// - Web browsers: follows `set_default_mobile_ui(...)` when set during boot.
 pub fn default_mobile_ui() -> bool {
     match MOBILE_UI_DEFAULT.load(std::sync::atomic::Ordering::Relaxed) {
@@ -1964,7 +1966,7 @@ pub fn default_mobile_ui() -> bool {
             }
             #[cfg(target_os = "android")]
             {
-                !android_prefers_desktop_ui(crate::android_ffi::smallest_screen_width_dp())
+                false
             }
             #[cfg(not(any(target_os = "android", target_os = "ios")))]
             {
