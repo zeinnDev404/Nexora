@@ -1195,7 +1195,7 @@ impl Editor {
             S,
             I("Send Debug Report…", "", "debug_report"),
             I("Debug Logging", "", "debug_logging"),
-            I("About Nexora", "", "about"),
+            I("About Zyven Studio", "", "about"),
         ];
 
         let mut chosen = None;
@@ -1211,7 +1211,7 @@ impl Editor {
             if close {
                 chosen = Some("exit".into());
             }
-            crate::window_chrome::caption(ui, rect, "Nexora");
+            crate::window_chrome::caption(ui, rect, "Zyven Studio");
         });
         match chosen.as_deref() {
             Some("new") => todo.push(Do::Template(self.start.default_template())),
@@ -1267,7 +1267,7 @@ impl Editor {
                     ui.add(egui::Label::new(message).wrap());
                 }
             });
-            let settings = icon(ui, "settings", "Nexora Settings", self.ui.studio_settings.open);
+            let settings = icon(ui, "settings", "Zyven Studio Settings", self.ui.studio_settings.open);
             self.ui_rects.insert("settings", settings.rect);
             if settings.clicked() {
                 todo.push(Do::Settings);
@@ -1319,7 +1319,7 @@ impl Editor {
             ui.spacing_mut().item_spacing.x = 8.0;
             ui.add_space(10.0);
             crate::icons::logo(ui, 40.0);
-            ui.label(RichText::new("Nexora").size(22.0).strong().color(theme::text()));
+            ui.label(RichText::new("Zyven Studio").size(22.0).strong().color(theme::text()));
         });
         ui.add_space(11.0);
         let btn_h = if touch { 38.0 } else { 34.0 };
@@ -1401,7 +1401,7 @@ impl Editor {
         });
         ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
             ui.label(
-                RichText::new(format!("Nexora {}", env!("CARGO_PKG_VERSION")))
+                RichText::new(format!("Zyven Studio {}", env!("CARGO_PKG_VERSION")))
                     .small()
                     .color(theme::text_dim()),
             );
@@ -1431,7 +1431,7 @@ impl Editor {
             let welcome = self.game.account.profile()
                 .filter(|p| self.game.account.signed_in() && !p.name.is_empty())
                 .map(|p| format!("Welcome, {}", p.name))
-                .unwrap_or_else(|| "Welcome to Nexora".to_owned());
+                .unwrap_or_else(|| "Welcome to Zyven Studio".to_owned());
             let width = (ui.available_width() - 164.0).max(80.0);
             ui.allocate_ui_with_layout(Vec2::new(width, 32.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
                 ui.add(egui::Label::new(RichText::new(welcome).size(26.0).strong().color(theme::text())).truncate());
