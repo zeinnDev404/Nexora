@@ -73,24 +73,24 @@ pub fn android_main(app: AndroidApp) {
 
     log::info!(
         target: "rustudio::android",
-        "Starting Nexora Android (sid={}, test_loop={})",
+        "Starting Zyven Studio Android (sid={}, test_loop={})",
         rustudio_core::android_telemetry::session_id(),
         rustudio_core::android_ffi::is_test_loop(),
     );
 
     match rustudio::run_android(app) {
         Ok(()) => {
-            log::info!(target: "rustudio::android", "Nexora Android exited cleanly");
+            log::info!(target: "rustudio::android", "Zyven Studio Android exited cleanly");
             rustudio_core::android_telemetry::flush_now();
         }
         Err(error) => {
-            log::error!(target: "rustudio::android", "Nexora Android startup or event loop failed: {error}");
+            log::error!(target: "rustudio::android", "Zyven Studio Android startup or event loop failed: {error}");
             rustudio_core::android_telemetry::flush_now();
-            let mut body = format!("Nexora could not start:\n\n{error}");
+            let mut body = format!("Zyven Studio could not start:\n\n{error}");
             if let Some(log_path) = rustudio_core::diagnostics::path() {
                 body.push_str(&format!("\n\nDiagnostic log:\n{}", log_path.display()));
             }
-            rustudio_core::android_ffi::alert("Nexora failed to start", &body);
+            rustudio_core::android_ffi::alert("Zyven Studio failed to start", &body);
         }
     }
 }
