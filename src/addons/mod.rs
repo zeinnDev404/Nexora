@@ -490,7 +490,17 @@ pub fn init(mut config: DiscoveryConfig) {
     s.enabled = enabled;
     s.active_ui_theme_id = rs::addon_ui_theme();
     s.active_script_theme_id = rs::addon_script_theme();
-    s.active_icon_pack_id = rs::addon_icon_pack();
+    let configured_icon_pack = rs::addon_icon_pack();
+    // Zyven Studio uses Roblox Studio's modern class and ribbon artwork by default
+    // on Android. The runtime resolver falls back to bundled Tabler icons if the
+    // official Studio content is not available on the device.
+    s.active_icon_pack_id = if cfg!(target_os = "android")
+        && configured_icon_pack == rs::DEFAULT_ICON_PACK
+    {
+        rustudio_addons::STUDIO_ICONS_ADDON_ID.to_string()
+    } else {
+        configured_icon_pack
+    };
     s.active_font_pack_id = rs::addon_font_pack();
     s.active_keymap_id = rs::addon_keymap();
     #[cfg(target_arch = "wasm32")]
