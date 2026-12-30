@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a signed Android APK for Nexora using the Android SDK/NDK directly
+# Builds a signed Android APK for Zyven Studio using the Android SDK/NDK directly
 # (no Gradle required).
 #
 #   tools/android/build-apk.sh                 # arm64-v8a release APK (real devices)
@@ -8,7 +8,7 @@
 #   tools/android/build-apk.sh --universal     # arm64-v8a + x86_64 APK
 #   tools/android/build-apk.sh --profile agent # faster incremental build profile
 #
-# Output: target/android/nexora-<version>-<abi>.apk
+# Output: target/android/zyven-studio-<version>-<abi>.apk
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
@@ -251,10 +251,10 @@ if [ ! -f "$KEYSTORE" ]; then
         -keyalg RSA \
         -keysize 2048 \
         -validity 10000 \
-        -dname "CN=Nexora Debug,O=Nexora,C=US" >/dev/null 2>&1
+        -dname "CN=Zyven Studio Debug,O=Zyven Studio,C=US" >/dev/null 2>&1
 fi
 
-FINAL_APK="$OUT/nexora-${VERSION}-${OUT_SUFFIX}.apk"
+FINAL_APK="$OUT/zyven-studio-${VERSION}-${OUT_SUFFIX}.apk"
 "$BUILD_TOOLS/apksigner" sign \
     --ks "$KEYSTORE" \
     --ks-pass "pass:$KS_PASS" \
