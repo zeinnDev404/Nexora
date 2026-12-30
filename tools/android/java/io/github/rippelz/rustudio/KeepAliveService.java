@@ -148,7 +148,7 @@ public class KeepAliveService extends Service {
         if (icon != 0) {
             b.setSmallIcon(icon);
         }
-        b.setContentTitle("Rustudio session active")
+        b.setContentTitle("Zyven Studio session active")
             .setContentText("Keeping your project alive in the background. Tap to return.")
             .setContentIntent(resumePi)
             .setOngoing(true)
